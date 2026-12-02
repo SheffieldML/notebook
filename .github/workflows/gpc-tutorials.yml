@@ -50,7 +50,7 @@ jobs:
             --index-url https://test.pypi.org/simple/ \
             --extra-index-url https://pypi.org/simple/ \
             "gpc==0.1.0a12"
-          python -m pip install nbclient ipykernel jupyter_client matplotlib pods scipy
+          python -m pip install nbclient ipykernel jupyter_client matplotlib pods scipy seaborn pandas
           python -c "import gpc; print('gpc', getattr(gpc, '__version__', '?'), gpc.__file__)"
           export OPENBLAS_NUM_THREADS=1
 
