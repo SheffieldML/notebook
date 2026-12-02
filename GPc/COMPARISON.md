@@ -10,7 +10,7 @@ For each pair, ask:
 2. **API map** — Is every GPy call either mirrored, aliased, or explicitly deferred with a one-line reason?
 3. **Sign / objective** — Is `objective()` (= −log Z / −log-likelihood) called out wherever GPy prints `log_likelihood`?
 4. **Plots** — Where GPy uses `m.plot` / `m.plot_f` / `fixed_inputs`, does GPc show the same quantity with matplotlib / `plot_1d` / `predict_noiseless`?
-5. **Scope honesty** — Deferred features (sparse EP, `optimize_restarts`, hetero, `infer_newX`) named once, not silently dropped mid-story.
+5. **Scope honesty** — Deferred features (sparse EP, `optimize_restarts`, `infer_newX`, Python `fix`) named once, not silently dropped mid-story.
 
 Severity:
 
@@ -34,7 +34,12 @@ Severity:
 | (GPy `gplvm_oil_100` / `BayesianGPLVM`; not in this repo) | `gplvm_oil100` / `bgplvm_oil100` | 2 | Reviewed vs native docs; narrative patch applied 2026-11-25 |
 | (GPy `MRD` / DeepGP libs; not in this repo) | `mrd_toy`, `deepgp_sinc` | 2 | Reviewed vs native docs; narrative patch applied 2026-11-25 |
 | Olympics / MLP / ExpQuad / weight-space | matching `GPc/*` | 3 | Reviewed; narrative patch applied 2026-11-25 |
-| `sampling_hmc.ipynb` | `sampling_hmc.ipynb` | 4 | Ported 2026-11-25 (CIP-003B / a11); `infer_newX` deferred |
+| `sampling_hmc.ipynb` | `sampling_hmc.ipynb` | 4 | Ported 2026-12-01 (CIP-0009 / CIP-003B) |
+| `heteroscedastic_regression.ipynb` | `heteroscedastic_regression.ipynb` | 4 | Ported 2026-12-01 (CIP-0009 / CIP-004C) |
+| `Integral_kernel.ipynb` | `integral_kernel.ipynb` | 4 | Ported 2026-12-01 |
+| `SVI.ipynb` | `svi.ipynb` | 4 | Ported 2026-12-01 (`SVGP`) |
+| (GPc-led SVI BGPLVM) | `bgplvm_svi.ipynb` | 4 | Added 2026-12-01 (`BayesianGPLVMMiniBatch`) |
+| `basic_classification.ipynb` (sparse beat) | `basic_classification.ipynb` | 4 | `SparseGPClassification` section 2026-12-01 |
 
 ## Wave 1 findings (2026-11-25)
 
@@ -66,7 +71,7 @@ Markdown ~46% of GPy length. Code path is fine (EP + Laplace + `predict_proba`);
 | EP interleaved with hyperparameter optimisation not explained | **gap** | Add short paragraph before/after first `optimize` |
 | No mention that Laplace is the other classic approx (GPy points to it; we already run it) | **gap** | Tie Laplace section back to that sentence |
 | Density / `plot_f` fine-grain Bernoulli surprise plot | **defer** | Optional later; not required for v1 |
-| MCMC for kernel params | **ok-short** | See `sampling_hmc` (Wave 4); not repeated here |
+| MCMC for kernel params | **defer** | Out of subset |
 
 ### `poisson_regression` — API ok, story compressed hard
 
@@ -192,3 +197,34 @@ Then edit this file: set Status, append findings, open backlog items for **gap**
 ## Program status
 
 Waves 1–3 reviewed and narrative-patched (2026-11-25). Remaining optional polish: GPy Bias+Linear coreg walkthrough, Bernoulli density plot, `optimize_restarts` helper, MixedNoise multi-output.
+
+## Wave 4 findings (2026-12-01) — CIP-0009
+
+### `sampling_hmc` — ported from draft PR #43
+
+- **api**: `set_prior` + `hmc` / `HmcResult`; `include_jacobian=False` for GPy-like target.
+- **defer**: `infer_newX` input HMC still absent.
+
+### `heteroscedastic_regression`
+
+- **api**: `GPHeteroscedasticRegression` + `kern.white_hetero.variance_i` (not GPy `het_Gauss`).
+- **gap (low)**: no `fix()` — tutorials pin noise with `constrain_bounded`.
+- **ok-short**: no ipywidgets slider / density helpers.
+
+### `integral_kernel`
+
+- **ok-short**: robot / age-hist / 2-D children demos; filenames lower-snake.
+- **api**: `Multidimensional_Integral_Limits` + `messages=True` can raise ambiguous `lengthscale` in `describe()` — use `messages=False` until façade path naming is fixed.
+
+### `svi` (`SVGP`)
+
+- **api**: no climin; façade `optimize` + `objective()` = −ELBO.
+- **ok-short**: \(N=800\), 200 iters for CI (GPy twin used 5000 / Adadelta).
+
+### `bgplvm_svi`
+
+- **ok-short**: oil_100 latent scatter via `X_mean`; points to collapsed twin + native CLI doc.
+
+### `basic_classification` sparse beat
+
+- **api**: `SparseGPClassification.predict` → probabilities; sparse EP still **defer**.
