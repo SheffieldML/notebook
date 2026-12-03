@@ -40,6 +40,7 @@ Severity:
 | `SVI.ipynb` | `svi.ipynb` | 4 | Ported 2026-12-01 (`SVGP`) |
 | (GPc-led SVI BGPLVM) | `bgplvm_svi.ipynb` | 4 | Added 2026-12-01 (`BayesianGPLVMMiniBatch`) |
 | `basic_classification.ipynb` (sparse beat) | `basic_classification.ipynb` | 4 | `SparseGPClassification` section 2026-12-01 |
+| `inla_vs_hmc_poisson.ipynb` | `inla_vs_hmc_poisson.ipynb` | 5 | Drafted 2026-12-03; needs `gpc>=0.1.0a13` (INLA façade) |
 
 ## Wave 1 findings (2026-11-25)
 
@@ -228,3 +229,12 @@ Waves 1–3 reviewed and narrative-patched (2026-11-25). Remaining optional poli
 ### `basic_classification` sparse beat
 
 - **api**: `SparseGPClassification.predict` → probabilities; sparse EP still **defer**.
+
+## Wave 5 findings (2026-12-03) — INLA vs HMC (a13-gated)
+
+### `inla_vs_hmc_poisson`
+
+- **defer (CI)**: Tutorial runner skips until `gpc.inference.INLAHyperparameters` exists (GPc CIP-0044 Phase 5 / planned `0.1.0a13`).
+- **api**: `set_prior` + `INLAHyperparameters.fit` + `hmc`; Matérn paths `kern.Mat32.*`; optional `mass_matrix` if façade exposes it.
+- **api**: Path `fix`/`unfix` asserted in the ensure cell (same a13 floor as `models_basic` unblock).
+
