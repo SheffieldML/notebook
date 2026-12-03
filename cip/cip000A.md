@@ -3,7 +3,7 @@ author: "Neil Lawrence"
 created: "2026-12-03"
 id: "000A"
 last_updated: "2026-12-03"
-status: "Proposed"
+status: "Implemented"
 compressed: false
 related_requirements: []
 related_cips:
@@ -28,9 +28,9 @@ title: "Colab badges and install-if-missing for the full compbio/ tree"
 ## Status
 
 - [x] Proposed - Initial idea documented
-- [ ] Accepted - Approved, ready to start work
-- [ ] In Progress - Actively being implemented
-- [ ] Implemented - Work complete, awaiting verification
+- [x] Accepted - Approved, ready to start work
+- [x] In Progress - Actively being implemented
+- [x] Implemented - Work complete, awaiting verification
 - [ ] Closed - Verified and complete
 - [ ] Rejected - Will not be implemented
 - [ ] Deferred - Postponed
@@ -245,14 +245,14 @@ Colab without prior local setup.
 
 ## Implementation Status
 
-- [ ] CIP accepted
-- [ ] Tier A badges + bootstrap (+ pods where needed)
-- [ ] Tier A Py2 / docs fixes (`factorAnalysis`, Tomancak R-branch note)
-- [ ] Tier B badges + bootstrap + tsne/dataset non-interactive fixes
-- [ ] Tier C badges + bootstrap + Colab-limitation notes
-- [ ] `compbio/index.ipynb` badge pass
-- [ ] Smoke verification (Tier A + bootstrap no-op with GPy present)
-- [ ] Follow-up backlog tasks filed for Kalinka mirror and TFA-Coregion cleanup
+- [x] CIP accepted
+- [x] Tier A badges + bootstrap (+ pods where needed)
+- [x] Tier A Py2 / docs fixes (`factorAnalysis`, Tomancak R-branch note)
+- [x] Tier B badges + bootstrap + tsne/dataset non-interactive fixes
+- [x] Tier C badges + bootstrap + Colab-limitation notes
+- [x] `compbio/index.ipynb` badge pass
+- [x] Smoke verification (Tier A + bootstrap no-op with GPy present)
+- [x] Follow-up backlog tasks filed for Kalinka mirror and TFA-Coregion cleanup
 
 ## References
 
