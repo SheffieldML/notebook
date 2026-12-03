@@ -1,7 +1,7 @@
 ---
 id: "2026-12-03_compbio-kalinka-data-mirror"
 title: "Mirror Kalinka CSVs so Hierarchical.ipynb can run on Colab"
-status: "Proposed"
+status: "In Progress"
 priority: "Medium"
 created: "2026-12-03"
 last_updated: "2026-12-03"
@@ -50,3 +50,10 @@ under `datasets/` with an explicit license/source note.
 ### 2026-12-03
 
 Task created after CIP-000A implementation (Tier C deferral).
+
+### 2026-12-03 (notebook)
+
+`Hierarchical.ipynb` now calls `pods.datasets.kalinka09_mel()` (ods CIP-0006).
+Bootstrap installs pods from `lawrennd/ods` git until the loader is on PyPI.
+Remaining: publish datasets_mirror pack / merge ods CIP-0006, then mark this task completed.
+
