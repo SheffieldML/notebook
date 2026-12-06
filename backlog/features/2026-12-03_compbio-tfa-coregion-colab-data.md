@@ -40,9 +40,8 @@ May overlap scientifically with `transcriptionFactorActivities.ipynb`; consider
 whether to keep this file or fold useful cells into that notebook.
 
 Rewritten (2026-12-06) as a pedagogical dual-coregion demo on synthetic data
-(`RBF * Coregion(C) * Coregion(q)` after SVD of the binding matrix). Real SOD1 /
-connectivity arrays remain blocked on data mirrors — documented in the notebook
-status table.
+(`RBF * Coregion(C) * Coregion(q)` after SVD of the binding matrix). Expression now loads via `pods.datasets.sod1_mouse()`; connectivity remains
+synthetic until a mouse TF panel is packaged.
 
 ## Related
 
@@ -59,5 +58,9 @@ Task created after CIP-000A implementation (Tier C deferral).
 
 Rewrote notebook as a runnable synthetic dual-coregion TFA demo (Colab badge +
 GPy bootstrap, no absolute paths). Added index entry. Smoke-tested under GPy
-1.15. SOD1 / connectivity real-data step deferred to a follow-up when mirrors
-exist.
+1.15.
+
+### 2026-12-06 (pods)
+
+Install cell now bootstraps `pods` alongside GPy. Notebook loads Nardo SOD1
+expression through `pods.datasets.sod1_mouse()`; binding matrix still synthetic.
