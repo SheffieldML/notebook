@@ -1,7 +1,7 @@
 ---
 id: "2026-12-06_cip000B-peerj-index-citation"
 title: "Cite PeerJ periodic paper clearly in compbio/index.ipynb"
-status: "Ready"
+status: "Completed"
 priority: "High"
 created: "2026-12-06"
 last_updated: "2026-12-06"
@@ -34,9 +34,9 @@ listing in `lawrennd/notebook/compbio/index.ipynb` when that tree is synced.
 
 ## Acceptance Criteria
 
-- [ ] SheffieldML `compbio/index.ipynb` names the PeerJ paper and DOI
-- [ ] All three `periodic/figure{1,2,3}.ipynb` links (with Colab badges) remain
-- [ ] Wording distinguishes archival figure notebooks from any Phase 2
+- [x] SheffieldML `compbio/index.ipynb` names the PeerJ paper and DOI
+- [x] All three `periodic/figure{1,2,3}.ipynb` links (with Colab badges) remain
+- [x] Wording distinguishes archival figure notebooks from any Phase 2
       consolidated notebook once that exists
 
 ## Implementation Notes
@@ -54,3 +54,7 @@ Paper: Durrande, Hensman, Rattray & Lawrence (2016), PeerJ Computer Science
 ### 2026-12-06
 
 Task created (Ready) with CIP-000B acceptance.
+
+### 2026-12-06 (later)
+
+Completed: PeerJ title/authors/DOI block in `compbio/index.ipynb` with descriptive figure links and Colab badges retained.
