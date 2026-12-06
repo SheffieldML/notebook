@@ -160,7 +160,7 @@ pyplot), CIP-0006 (install-if-missing).
 
 - [x] Phase 1: index PeerJ citation + figure1 legend + figure2 plot targets
 - [x] Phase 1: smoke re-run on current GPy
-- [ ] Phase 2: shared helper + consolidated notebook + index link
+- [x] Phase 2: shared helper + consolidated notebook + index link
 - [ ] Phase 3 (optional): upstream `AperiodicMatern*` into GPy.kern
 - [ ] Sync lawrennd `compbio/index.ipynb` listing (when that tree is updated)
 

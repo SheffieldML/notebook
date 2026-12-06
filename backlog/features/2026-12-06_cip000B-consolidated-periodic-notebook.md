@@ -1,7 +1,7 @@
 ---
 id: "2026-12-06_cip000B-consolidated-periodic-notebook"
 title: "Add modern consolidated PeerJ periodic-kernel notebook on current GPy"
-status: "Ready"
+status: "Completed"
 priority: "Medium"
 created: "2026-12-06"
 last_updated: "2026-12-06"
@@ -38,7 +38,7 @@ Phase 3 (optional, may land in SheffieldML/GPy): prefer
 
 ## Acceptance Criteria
 
-- [ ] Consolidated notebook runs top-to-bottom on GPy ≥ 1.15 with
+- [x] Consolidated notebook runs top-to-bottom on GPy ≥ 1.15 with
       `MPLBACKEND=Agg` (no `%pylab`, no positional Matplotlib legend loc)
 - [ ] Shared `AperiodicMatern*` helper exists and is imported by the new
       notebook
@@ -61,3 +61,7 @@ install-if-missing cells.
 ### 2026-12-06
 
 Task created (Ready) with CIP-000B acceptance.
+
+### 2026-12-06 (Phase 2)
+
+Completed: added `aperiodic_matern.py`, `periodic_matern_rkhs.ipynb` (Colab badge + GPy install-if-missing), index link, and forward links from figure1/2/3. Smoke-tested on GPy 1.15.0.
