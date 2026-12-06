@@ -1,7 +1,7 @@
 ---
 id: "2026-12-06_cip000B-periodic-rerun-fixes"
 title: "Fix PeerJ periodic notebooks so figure1/2 re-run on current GPy/Matplotlib"
-status: "Ready"
+status: "Completed"
 priority: "High"
 created: "2026-12-06"
 last_updated: "2026-12-06"
@@ -37,10 +37,10 @@ CIP-000B Phase 1 bugfixes for the PeerJ supplements:
 
 ## Acceptance Criteria
 
-- [ ] figure1 completes a top-to-bottom run under GPy ≥ 1.15 / Matplotlib 3.x
-- [ ] figure2 periodic and aperiodic panels use `kp*` / `ka*` respectively
-- [ ] Markdown version claims match the intended runtime
-- [ ] Smoke output checked with `MPLBACKEND=Agg`
+- [x] figure1 completes a top-to-bottom run under GPy ≥ 1.15 / Matplotlib 3.x
+- [x] figure2 periodic and aperiodic panels use `kp*` / `ka*` respectively
+- [x] Markdown version claims match the intended runtime
+- [x] Smoke output checked with `MPLBACKEND=Agg`
 
 ## Implementation Notes
 
@@ -58,3 +58,7 @@ a faithful re-run.
 ### 2026-12-06
 
 Task created (Ready) with CIP-000B acceptance.
+
+### 2026-12-06 (later)
+
+Completed: figure1 `loc=` legend fix; figure2 `kp*`/`ka*` plot panels; GPy 0.8.8 markdown retired; kernelspec → Python 3. Smoke-tested on GPy 1.15.0.
