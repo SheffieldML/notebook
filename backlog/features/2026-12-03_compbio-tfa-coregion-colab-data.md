@@ -1,10 +1,10 @@
 ---
 id: "2026-12-03_compbio-tfa-coregion-colab-data"
 title: "Replace TFA_with_Coregion-1 absolute paths for Colab"
-status: "Proposed"
+status: "Completed"
 priority: "Low"
 created: "2026-12-03"
-last_updated: "2026-12-03"
+last_updated: "2026-12-06"
 category: "features"
 related_cips: ["000A"]
 owner: "Neil Lawrence"
@@ -30,14 +30,19 @@ paths with pods / `GPy.util.datasets` / checked-in sample data, then list it on
 
 ## Acceptance Criteria
 
-- [ ] No absolute user-home data paths
-- [ ] Notebook runs on Colab after CIP-000A bootstrap (or documents a small sample)
-- [ ] Index entry added only if the notebook is intended as a public demo
+- [x] No absolute user-home data paths
+- [x] Notebook runs on Colab after CIP-000A bootstrap (or documents a small sample)
+- [x] Index entry added only if the notebook is intended as a public demo
 
 ## Implementation Notes
 
 May overlap scientifically with `transcriptionFactorActivities.ipynb`; consider
 whether to keep this file or fold useful cells into that notebook.
+
+Rewritten (2026-12-06) as a pedagogical dual-coregion demo on synthetic data
+(`RBF * Coregion(C) * Coregion(q)` after SVD of the binding matrix). Real SOD1 /
+connectivity arrays remain blocked on data mirrors — documented in the notebook
+status table.
 
 ## Related
 
@@ -49,3 +54,10 @@ whether to keep this file or fold useful cells into that notebook.
 ### 2026-12-03
 
 Task created after CIP-000A implementation (Tier C deferral).
+
+### 2026-12-06
+
+Rewrote notebook as a runnable synthetic dual-coregion TFA demo (Colab badge +
+GPy bootstrap, no absolute paths). Added index entry. Smoke-tested under GPy
+1.15. SOD1 / connectivity real-data step deferred to a follow-up when mirrors
+exist.
