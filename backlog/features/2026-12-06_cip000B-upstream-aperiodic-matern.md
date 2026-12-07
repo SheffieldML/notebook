@@ -1,10 +1,10 @@
 ---
 id: "2026-12-06_cip000B-upstream-aperiodic-matern"
 title: "Optional: upstream AperiodicMatern32/52 into GPy.kern"
-status: "Proposed"
+status: "Deferred"
 priority: "Low"
 created: "2026-12-06"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 category: "features"
 related_cips: ["000B"]
 owner: "Neil Lawrence"
@@ -41,7 +41,10 @@ notebook-side decision and consumption.
 
 ## Implementation Notes
 
-Defer until Phase 2 helper API has stabilized. May become a GPy-repo CIP/PR.
+Deferred with CIP-000B closure (2026-12-07). Phase 2 helper API is stable
+(`compbio/periodic/aperiodic_matern.py`, including `load_aperiodic_classes()`).
+Upstream into `GPy.kern` is a SheffieldML/GPy change and is out of scope for
+closing this notebook CIP.
 
 ## Related
 
@@ -53,3 +56,8 @@ Defer until Phase 2 helper API has stabilized. May become a GPy-repo CIP/PR.
 ### 2026-12-06
 
 Task created (Proposed) as optional Phase 3 under CIP-000B.
+
+### 2026-12-07
+
+Deferred. CIP-000B Phases 1–2 are on `main` and the CIP is closed. This
+upstream stays a later GPy task; the notebook helper remains the fallback.
