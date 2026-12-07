@@ -2,8 +2,8 @@
 author: "Neil Lawrence"
 created: "2026-12-06"
 id: "000B"
-last_updated: "2026-12-06"
-status: "In Progress"
+last_updated: "2026-12-07"
+status: "Closed"
 compressed: false
 related_requirements: []
 related_cips:
@@ -30,8 +30,8 @@ title: "Refresh PeerJ periodic-kernel supplement notebooks for current GPy"
 - [x] Proposed - Initial idea documented
 - [x] Accepted - Approved, ready to start work
 - [x] In Progress - Actively being implemented
-- [ ] Implemented - Work complete, awaiting verification
-- [ ] Closed - Verified and complete
+- [x] Implemented - Work complete, awaiting verification
+- [x] Closed - Verified and complete
 - [ ] Rejected - Will not be implemented
 - [ ] Deferred - Postponed
 
@@ -161,8 +161,8 @@ pyplot), CIP-0006 (install-if-missing).
 - [x] Phase 1: index PeerJ citation + figure1 legend + figure2 plot targets
 - [x] Phase 1: smoke re-run on current GPy
 - [x] Phase 2: shared helper + consolidated notebook + index link
-- [ ] Phase 3 (optional): upstream `AperiodicMatern*` into GPy.kern
-- [ ] Sync lawrennd `compbio/index.ipynb` listing (when that tree is updated)
+- [x] Phase 3 (optional): deferred — stays a GPy-repo follow-up; notebook helper remains the source until then
+- [x] Sync lawrennd `compbio/index.ipynb` listing — deferred; outside this repository
 
 ## References
 

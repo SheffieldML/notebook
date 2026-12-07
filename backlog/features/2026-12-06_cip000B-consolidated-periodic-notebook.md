@@ -40,10 +40,10 @@ Phase 3 (optional, may land in SheffieldML/GPy): prefer
 
 - [x] Consolidated notebook runs top-to-bottom on GPy ≥ 1.15 with
       `MPLBACKEND=Agg` (no `%pylab`, no positional Matplotlib legend loc)
-- [ ] Shared `AperiodicMatern*` helper exists and is imported by the new
+- [x] Shared `AperiodicMatern*` helper exists and is imported by the new
       notebook
-- [ ] Index links the new notebook under the PeerJ citation block
-- [ ] Historical figure notebooks remain and point readers to the modern
+- [x] Index links the new notebook under the PeerJ citation block
+- [x] Historical figure notebooks remain and point readers to the modern
       notebook
 
 ## Implementation Notes
