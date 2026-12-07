@@ -23,8 +23,17 @@ bash scripts/run_gpc_tutorials.sh --output-dir executed-gpc-local
 
 ## Install
 
-Notebooks try `import gpc` and install from PyPI (TestPyPI alpha fallback) if missing.
-CI pins `gpc==0.1.0a12` from TestPyPI until the first PyPI release.
+Notebooks try `import gpc` and install / upgrade the **`GPyc`** distribution from
+PyPI if missing or below the notebook minimum (import name remains `gpc`).
+CI pins `GPyc==0.1.0a13` from PyPI.
+
+```bash
+pip install -U GPyc
+# optional extras:
+#   pip install 'GPyc[plot]'
+#   pip install 'GPyc[examples]'
+export OPENBLAS_NUM_THREADS=1
+```
 
 For a local editable build of GPc:
 
