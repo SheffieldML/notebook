@@ -5,7 +5,9 @@ Runs every ``GPc/*.ipynb`` with nbclient and ``MPLBACKEND=Agg``. Cwd is the
 notebook directory so ``GPc`` as a folder name does not shadow the ``gpc``
 package (same pattern as CIP-0003 for GPy).
 
-Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``INLAHyperparameters`` if missing from the pin).
+Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in
+``SKIP_UNTIL_FEATURE`` are skipped until a dotted façade attribute exists on the
+pinned wheel (``module``, ``Class.or.attr`` path).
 """
 from __future__ import annotations
 
@@ -23,10 +25,13 @@ from nbclient.exceptions import CellExecutionError
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL_DIR = ROOT / "GPc"
 SKIP = frozenset({"index.ipynb"})
-# Notebooks that need a façade attribute not guaranteed by the CI pin.
+# Notebooks that need a façade attribute not guaranteed by the CI pin (GPyc==0.1.0).
 SKIP_UNTIL_FEATURE = {
-    # Keep until INLA is confirmed on the current GPyc pin.
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
+    # CIP-0063 not in GPyc 0.1.0 PyPI wheel yet.
+    "transcription_p53_nips2008.ipynb": ("gpc.models", "TranscriptionRegulation"),
+    # GPyc 0.1.0: SVGP wraps CSvgp and no longer exposes set_by_path.
+    "svi.ipynb": ("gpc.models", "SVGP.set_by_path"),
 }
 DEFAULT_TIMEOUT = 900
 
@@ -118,8 +123,14 @@ def main() -> int:
             mod_name, attr = SKIP_UNTIL_FEATURE[path.name]
             try:
                 import importlib
-                mod = importlib.import_module(mod_name)
-                ready = hasattr(mod, attr)
+
+                obj: object = importlib.import_module(mod_name)
+                ready = True
+                for part in attr.split("."):
+                    if not hasattr(obj, part):
+                        ready = False
+                        break
+                    obj = getattr(obj, part)
             except Exception:
                 ready = False
             if not ready:
