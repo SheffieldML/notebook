@@ -5,7 +5,7 @@ Runs every ``GPc/*.ipynb`` with nbclient and ``MPLBACKEND=Agg``. Cwd is the
 notebook directory so ``GPc`` as a folder name does not shadow the ``gpc``
 package (same pattern as CIP-0003 for GPy).
 
-Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``gpc.inference.INLAHyperparameters`` / a13).
+Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``INLAHyperparameters`` if missing from the pin).
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from nbclient.exceptions import CellExecutionError
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL_DIR = ROOT / "GPc"
 SKIP = frozenset({"index.ipynb"})
-# Notebooks that need a newer façade than the CI pin; skipped until the feature exists.
+# Notebooks that need a façade attribute not guaranteed by the CI pin.
 SKIP_UNTIL_FEATURE = {
-    # GPc CIP-0044 Phase 5 + path fix/unfix (planned gpc>=0.1.0a13)
+    # Keep until INLA is confirmed on the current GPyc pin.
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
 }
 DEFAULT_TIMEOUT = 900
@@ -124,7 +124,7 @@ def main() -> int:
                 ready = False
             if not ready:
                 print(
-                    f"SKIP {path.name} (needs {mod_name}.{attr}; planned gpc>=0.1.0a13)",
+                    f"SKIP {path.name} (needs {mod_name}.{attr})",
                     flush=True,
                 )
                 skipped.append(path.name)
