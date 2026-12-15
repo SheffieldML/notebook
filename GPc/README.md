@@ -54,4 +54,6 @@ GPy ↔ GPc review notes: [COMPARISON.md](./COMPARISON.md) (rubric + Wave findin
 
 Executable tutorials (CIP-0007 + CIP-0009): `basic_gp`, `basic_kernels`, `sparse_gp_regression`, `basic_classification` (incl. sparse), `poisson_regression`, `coregionalization_toy`, `gplvm_oil100`, `bgplvm_oil100`, `bgplvm_svi`, `mrd_toy`, `deepgp_sinc`, `olympic_marathon`, `mlp_olympic`, `expquad_regression`, `weightspace_ridge_1d`, `sampling_hmc`, `heteroscedastic_regression`, `integral_kernel`, `svi`. Olympics / oil notebooks need `pods` (installed in CI). Wave-4 façades need `gpc>=0.1.0a12`.
 
+NIPS 2008 p53 transcriptional regulation (CIP-000C): [`transcription_p53_nips2008`](./transcription_p53_nips2008.ipynb) — needs `pods.datasets.barenco_p53` (ods CIP-0007) and a GPyc build with CIP-0063 `TranscriptionRegulation`.
+
 `inla_vs_hmc_poisson` needs **`gpc>=0.1.0a13`** (INLA façade); the tutorial runner skips it until that attribute exists.
