@@ -52,6 +52,8 @@ See [index.ipynb](./index.ipynb).
 
 GPy ↔ GPc review notes: [COMPARISON.md](./COMPARISON.md) (rubric + Wave findings; `scripts/compare_gpc_gpy_notebooks.py`).
 
-Executable tutorials (CIP-0007 + CIP-0009): `basic_gp`, `basic_kernels`, `sparse_gp_regression`, `basic_classification` (incl. sparse), `poisson_regression`, `coregionalization_toy`, `gplvm_oil100`, `bgplvm_oil100`, `bgplvm_svi`, `mrd_toy`, `deepgp_sinc`, `olympic_marathon`, `mlp_olympic`, `expquad_regression`, `weightspace_ridge_1d`, `sampling_hmc`, `heteroscedastic_regression`, `integral_kernel`, `svi`. Olympics / oil notebooks need `pods` (installed in CI). Wave-4 façades need `gpc>=0.1.0a12`.
+Executable tutorials (CIP-0007 + CIP-0009): `basic_gp`, `basic_kernels`, `sparse_gp_regression`, `basic_classification` (incl. sparse), `poisson_regression`, `coregionalization_toy`, `gplvm_oil100`, `bgplvm_oil100`, `bgplvm_svi`, `mrd_toy`, `deepgp_sinc`, `damianou2013_toy_hierarchy`, `olympic_marathon`, `mlp_olympic`, `expquad_regression`, `weightspace_ridge_1d`, `sampling_hmc`, `heteroscedastic_regression`, `integral_kernel`, `svi`. Olympics / oil notebooks need `pods` (installed in CI). Wave-4 façades need `gpc>=0.1.0a12`.
 
 `inla_vs_hmc_poisson` needs **`gpc>=0.1.0a13`** (INLA façade); the tutorial runner skips it until that attribute exists.
+
+`damianou2013_toy_hierarchy` needs `gpc.models.DeepGPLVM` (GPc CIP-0065); the runner skips until that attribute exists. Downloads `hgplvmSampleDataTr1.mat` from SheffieldML/deepGP (not in `pods`).

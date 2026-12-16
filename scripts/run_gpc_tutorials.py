@@ -5,7 +5,7 @@ Runs every ``GPc/*.ipynb`` with nbclient and ``MPLBACKEND=Agg``. Cwd is the
 notebook directory so ``GPc`` as a folder name does not shadow the ``gpc``
 package (same pattern as CIP-0003 for GPy).
 
-Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``gpc.inference.INLAHyperparameters`` / a13).
+Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``gpc.inference.INLAHyperparameters`` / a13; ``damianou2013_toy_hierarchy.ipynb`` → ``gpc.models.DeepGPLVM`` / CIP-0065).
 """
 from __future__ import annotations
 
@@ -27,6 +27,8 @@ SKIP = frozenset({"index.ipynb"})
 SKIP_UNTIL_FEATURE = {
     # GPc CIP-0044 Phase 5 + path fix/unfix (planned gpc>=0.1.0a13)
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
+    # GPc CIP-0065 collapsed deep GP-LVM (notebook CIP-000D)
+    "damianou2013_toy_hierarchy.ipynb": ("gpc.models", "DeepGPLVM"),
 }
 DEFAULT_TIMEOUT = 900
 
@@ -36,6 +38,7 @@ CI_PREAMBLE = """\
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("DGP_FAST", "1")
 try:
     import pods.access as _pods_access
     _pods_access.overide_manual_authorize = True
