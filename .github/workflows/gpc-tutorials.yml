@@ -1,6 +1,6 @@
 # Execute GPc/*.ipynb against a pinned GPyc wheel (CIP-0007).
 #
-# Pin: PyPI GPyc==0.1.0a13 (distribution name GPyc; import remains gpc).
+# Pin: PyPI GPyc==0.1.0 (distribution name GPyc; import remains gpc).
 #
 # Soft path filter: only GPc tree + this runner. workflow_dispatch always runs.
 name: GPc tutorials
@@ -45,7 +45,7 @@ jobs:
       - name: Install GPyc (PyPI), matplotlib, pods, Jupyter
         run: |
           python -m pip install --upgrade pip
-          python -m pip install --no-cache-dir "GPyc==0.1.0a13"
+          python -m pip install --no-cache-dir "GPyc==0.1.0"
           python -m pip install nbclient ipykernel jupyter_client matplotlib pods scipy seaborn pandas
           python -c "import gpc; print('gpc', getattr(gpc, '__version__', '?'), gpc.__file__)"
           export OPENBLAS_NUM_THREADS=1
@@ -63,5 +63,3 @@ jobs:
           name: executed-gpc-notebooks
           path: executed-gpc/
           if-no-files-found: ignore
-
-# cip000D CI retrigger

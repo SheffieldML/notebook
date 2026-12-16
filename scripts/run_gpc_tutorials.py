@@ -5,7 +5,9 @@ Runs every ``GPc/*.ipynb`` with nbclient and ``MPLBACKEND=Agg``. Cwd is the
 notebook directory so ``GPc`` as a folder name does not shadow the ``gpc``
 package (same pattern as CIP-0003 for GPy).
 
-Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in ``SKIP_UNTIL_FEATURE`` are skipped until their façade attribute exists (currently ``inla_vs_hmc_poisson.ipynb`` → ``gpc.inference.INLAHyperparameters`` / a13; ``damianou2013_toy_hierarchy.ipynb`` → ``gpc.models.DeepGPLVM`` / CIP-0065).
+Skip policy: ``index.ipynb`` is markdown-only and is skipped. Notebooks in
+``SKIP_UNTIL_FEATURE`` are skipped until a dotted façade attribute exists on the
+pinned wheel (``module``, ``Class.or.attr`` path).
 """
 from __future__ import annotations
 
@@ -23,12 +25,15 @@ from nbclient.exceptions import CellExecutionError
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL_DIR = ROOT / "GPc"
 SKIP = frozenset({"index.ipynb"})
-# Notebooks that need a newer façade than the CI pin; skipped until the feature exists.
+# Notebooks that need a façade attribute not guaranteed by the CI pin (GPyc==0.1.0).
 SKIP_UNTIL_FEATURE = {
-    # GPc CIP-0044 Phase 5 + path fix/unfix (planned gpc>=0.1.0a13)
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
     # GPc CIP-0065 collapsed deep GP-LVM (notebook CIP-000D)
     "damianou2013_toy_hierarchy.ipynb": ("gpc.models", "DeepGPLVM"),
+    # CIP-0063 not in GPyc 0.1.0 PyPI wheel yet.
+    "transcription_p53_nips2008.ipynb": ("gpc.models", "TranscriptionRegulation"),
+    # GPyc 0.1.0: SVGP wraps CSvgp and no longer exposes set_by_path.
+    "svi.ipynb": ("gpc.models", "SVGP.set_by_path"),
 }
 DEFAULT_TIMEOUT = 900
 
@@ -121,13 +126,19 @@ def main() -> int:
             mod_name, attr = SKIP_UNTIL_FEATURE[path.name]
             try:
                 import importlib
-                mod = importlib.import_module(mod_name)
-                ready = hasattr(mod, attr)
+
+                obj: object = importlib.import_module(mod_name)
+                ready = True
+                for part in attr.split("."):
+                    if not hasattr(obj, part):
+                        ready = False
+                        break
+                    obj = getattr(obj, part)
             except Exception:
                 ready = False
             if not ready:
                 print(
-                    f"SKIP {path.name} (needs {mod_name}.{attr}; planned gpc>=0.1.0a13)",
+                    f"SKIP {path.name} (needs {mod_name}.{attr})",
                     flush=True,
                 )
                 skipped.append(path.name)
