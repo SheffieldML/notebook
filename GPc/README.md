@@ -57,3 +57,4 @@ Executable tutorials (CIP-0007 + CIP-0009): `basic_gp`, `basic_kernels`, `sparse
 `inla_vs_hmc_poisson` needs **`gpc>=0.1.0a13`** (INLA façade); the tutorial runner skips it until that attribute exists.
 
 `damianou2013_toy_hierarchy` needs `gpc.models.DeepGPLVM` (GPc CIP-0065); the runner skips until that attribute exists. Downloads `hgplvmSampleDataTr1.mat` from SheffieldML/deepGP (not in `pods`).
+
