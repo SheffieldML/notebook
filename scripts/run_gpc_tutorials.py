@@ -28,6 +28,8 @@ SKIP = frozenset({"index.ipynb"})
 # Notebooks that need a façade attribute not guaranteed by the CI pin (GPyc==0.1.0).
 SKIP_UNTIL_FEATURE = {
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
+    # GPc CIP-0065 collapsed deep GP-LVM (notebook CIP-000D)
+    "damianou2013_toy_hierarchy.ipynb": ("gpc.models", "DeepGPLVM"),
     # CIP-0063 not in GPyc 0.1.0 PyPI wheel yet.
     "transcription_p53_nips2008.ipynb": ("gpc.models", "TranscriptionRegulation"),
     # GPyc 0.1.0: SVGP wraps CSvgp and no longer exposes set_by_path.
@@ -41,6 +43,7 @@ CI_PREAMBLE = """\
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("DGP_FAST", "1")
 try:
     import pods.access as _pods_access
     _pods_access.overide_manual_authorize = True

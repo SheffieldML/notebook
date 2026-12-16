@@ -76,3 +76,4 @@ GPy/f1_2011_qualifying_cutoff.executed.ipynb
 
 # Local HMC façade smoke tree (not for commit)
 .gpc_hmc_smoke/
+GPc/data/
