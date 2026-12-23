@@ -25,13 +25,11 @@ from nbclient.exceptions import CellExecutionError
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL_DIR = ROOT / "GPc"
 SKIP = frozenset({"index.ipynb"})
-# Notebooks that need a façade attribute not guaranteed by the CI pin (GPyc==0.1.0).
+# Notebooks that need a façade attribute not guaranteed by the CI pin (GPyc==0.1.1).
 SKIP_UNTIL_FEATURE = {
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
     # GPc CIP-0065 collapsed deep GP-LVM (notebook CIP-000D)
     "damianou2013_toy_hierarchy.ipynb": ("gpc.models", "DeepGPLVM"),
-    # CIP-0063 not in GPyc 0.1.0 PyPI wheel yet.
-    "transcription_p53_nips2008.ipynb": ("gpc.models", "TranscriptionRegulation"),
     # GPyc 0.1.0: SVGP wraps CSvgp and no longer exposes set_by_path.
     "svi.ipynb": ("gpc.models", "SVGP.set_by_path"),
 }

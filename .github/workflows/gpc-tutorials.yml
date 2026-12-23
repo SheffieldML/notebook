@@ -1,6 +1,8 @@
 # Execute GPc/*.ipynb against a pinned GPyc wheel (CIP-0007).
 #
-# Pin: PyPI GPyc==0.1.0 (distribution name GPyc; import remains gpc).
+# Pin: PyPI GPyc==0.1.1 (distribution name GPyc; import remains gpc). Floor for
+# transcription_p53_nips2008 (CIP-0063 TranscriptionRegulation) is 0.1.1.
+# pods>=0.1.20 for pods.datasets.barenco_p53 (ods CIP-0007).
 #
 # Soft path filter: only GPc tree + this runner. workflow_dispatch always runs.
 name: GPc tutorials
@@ -45,8 +47,8 @@ jobs:
       - name: Install GPyc (PyPI), matplotlib, pods, Jupyter
         run: |
           python -m pip install --upgrade pip
-          python -m pip install --no-cache-dir "GPyc==0.1.0"
-          python -m pip install nbclient ipykernel jupyter_client matplotlib pods scipy seaborn pandas
+          python -m pip install --no-cache-dir "GPyc==0.1.1"
+          python -m pip install nbclient ipykernel jupyter_client matplotlib "pods>=0.1.20" scipy seaborn pandas
           python -c "import gpc; print('gpc', getattr(gpc, '__version__', '?'), gpc.__file__)"
           export OPENBLAS_NUM_THREADS=1
 
