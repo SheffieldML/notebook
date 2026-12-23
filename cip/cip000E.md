@@ -3,7 +3,7 @@ author: "Neil Lawrence"
 created: "2026-12-23"
 id: "000E"
 last_updated: "2026-12-23"
-status: "Accepted"
+status: "In Progress"
 compressed: false
 related_requirements: []
 related_cips:
@@ -30,7 +30,7 @@ title: "How the notebook repository documents itself"
 
 - [x] Proposed - Initial idea documented
 - [x] Accepted - Approved, ready to start work (option 1, 2026-12-23)
-- [ ] In Progress - Actively being implemented
+- [x] In Progress - Actively being implemented
 - [ ] Implemented - Work complete, awaiting verification
 - [ ] Closed - Verified and complete
 - [ ] Rejected - Will not be implemented
@@ -95,9 +95,10 @@ None yet. If the repository later wants a requirement such as "notebook conventi
 ## Implementation Status
 
 - [x] Option chosen (option 1: README plus index notebooks)
-- [ ] README "Contributing a notebook" section
-- [ ] `compbio/` index note for the PeerJ supplements
-- [ ] CIPs 0005, 0006, 000A, 000B marked compressed
+- [x] README "Contributing a notebook" section
+- [x] `compbio/` index note for the PeerJ supplements (citation block already present; blank-line rendering fix)
+- [x] CIPs 0005, 0006, 000B marked compressed
+- [ ] CIP-000A marked compressed (waits for 000A to close)
 
 ## References
 
