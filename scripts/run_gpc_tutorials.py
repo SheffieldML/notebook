@@ -30,8 +30,6 @@ SKIP_UNTIL_FEATURE = {
     "inla_vs_hmc_poisson.ipynb": ("gpc.inference", "INLAHyperparameters"),
     # GPc CIP-0065 collapsed deep GP-LVM (notebook CIP-000D)
     "damianou2013_toy_hierarchy.ipynb": ("gpc.models", "DeepGPLVM"),
-    # GPyc 0.1.0: SVGP wraps CSvgp and no longer exposes set_by_path.
-    "svi.ipynb": ("gpc.models", "SVGP.set_by_path"),
 }
 DEFAULT_TIMEOUT = 900
 

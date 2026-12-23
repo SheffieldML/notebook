@@ -4,7 +4,7 @@ title: "Enable GPc inla_vs_hmc_poisson once gpc 0.1.0a13 lands"
 status: "Ready"
 priority: "High"
 created: "2026-12-03"
-last_updated: "2026-12-03"
+last_updated: "2026-12-23"
 category: "features"
 related_cips: ["0009", "0007"]
 owner: "Neil Lawrence"
@@ -49,3 +49,9 @@ Façade contract assumed by the notebook (align Phase 5 to this or adjust the no
 ### 2026-12-03
 
 Notebook drafted on branch `gpc-inla-vs-hmc-a13`; CI skip wired.
+
+### 2026-12-23
+
+Checked `GPyc==0.1.1` (current CI pin): `gpc.inference.INLAHyperparameters`
+is still absent, so the notebook stays skipped. Unskip when a GPyc release
+exposes it; the runner picks it up automatically through `SKIP_UNTIL_FEATURE`.
