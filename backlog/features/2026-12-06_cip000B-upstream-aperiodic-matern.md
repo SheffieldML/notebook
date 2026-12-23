@@ -1,10 +1,10 @@
 ---
 id: "2026-12-06_cip000B-upstream-aperiodic-matern"
 title: "Optional: upstream AperiodicMatern32/52 into GPy.kern"
-status: "Deferred"
+status: "Proposed"
 priority: "Low"
 created: "2026-12-06"
-last_updated: "2026-12-07"
+last_updated: "2026-12-23"
 category: "features"
 related_cips: ["000B"]
 owner: "Neil Lawrence"
@@ -61,3 +61,10 @@ Task created (Proposed) as optional Phase 3 under CIP-000B.
 
 Deferred. CIP-000B Phases 1–2 are on `main` and the CIP is closed. This
 upstream stays a later GPy task; the notebook helper remains the fallback.
+
+### 2026-12-23
+
+Status set to Proposed (Low): `Deferred` is not a valid backlog status and
+failed structure validation. The meaning is unchanged. GPc CIP-0066 Phase 2
+adds AperiodicMatern32/52 to GPc for the GPy 1.20 parity matrix; that is the
+natural point to revisit a GPy-side upstream.
