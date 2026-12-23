@@ -1,7 +1,7 @@
 ---
 id: "2026-12-15_enable-transcription-p53-after-gpyc-release"
 title: "Enable transcription_p53_nips2008 once TranscriptionRegulation is on PyPI"
-status: "In Progress"
+status: "Completed"
 priority: "High"
 created: "2026-12-15"
 last_updated: "2026-12-23"
@@ -54,7 +54,7 @@ Colab users on `pip install GPyc==0.1.1rc1` without TestPyPI index config.
 - [x] `scripts/run_gpc_tutorials.py` no longer skips
       `transcription_p53_nips2008.ipynb`
 - [x] Workflow pin documents the floor (`GPyc>=0.1.1` or the rc used)
-- [ ] Short MCMC smoke passes under `run_gpc_tutorials.py` with
+- [x] Short MCMC smoke passes under `run_gpc_tutorials.py` with
       `pods.datasets.barenco_p53`
 
 ## Implementation Notes
@@ -98,3 +98,11 @@ Local run (GPyc 0.1.1 wheel, ods main): the p53 notebook passes in ~2 s at the
 short-run settings. In the full tutorial run, every other notebook passed and
 `damianou2013_toy_hierarchy` now runs too (`DeepGPLVM` is in 0.1.1). Remaining:
 merge after `pods` 0.1.20 is on PyPI and CI is green.
+
+`pods` 0.1.20 is on PyPI. The GPc tutorials workflow on PR #67 installs
+`GPyc==0.1.1` and `pods>=0.1.20` from PyPI and runs
+`transcription_p53_nips2008.ipynb` to PASS (22 passed, 3 skipped, 0 failed).
+GPc #276 now adds the sensitivity priors by default, but it postdates 0.1.1,
+so the notebook keeps its explicit `gamma:1,1` priors: they are required on
+the 0.1.1 pin and they show the reader where the identifiability comes from.
+Completed.
