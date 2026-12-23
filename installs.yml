@@ -19,11 +19,12 @@ catalog:
   url: https://raw.githubusercontent.com/lawrennd/lamd/main/lamd/installs/packages.yml
   # local: ../lamd/lamd/installs/packages.yml
 
-# Temporary until GPy #1331 / CIP-0014 / pods F1 loader are on PyPI.
+# GPy override is temporary until GPy #1331 / CIP-0014 are on PyPI.
 overrides:
   packages:
-    # f1_2011_practice_qualifying is on ods main; not yet on PyPI pods.
-    pods: "pods @ git+https://github.com/lawrennd/ods.git"
+    # The lamd catalog points pods at ods git main; PyPI 0.1.20 carries the
+    # f1_2011_practice_qualifying and barenco_p53 loaders.
+    pods: "pods>=0.1.20"
     # GPy main: CIP-0014 skew, infer_newX ndarray fix, #1331 require_priors.
     # Not yet in PyPI 1.15.0.
     GPy: "GPy[plotting] @ git+https://github.com/SheffieldML/GPy.git@main"
@@ -34,8 +35,8 @@ profiles:
   gpy-tutorials:
     description: >
       GPy from main (CIP-0014 skew, infer_newX ndarray fix, #1331 MCMC
-      require_priors) until the next PyPI release. pods override points at ods
-      main until the F1 loader is on the shared catalog / PyPI.
+      require_priors) until the next PyPI release. pods comes from PyPI
+      (>=0.1.20).
     packages:
       - GPy
       - pods
@@ -52,7 +53,7 @@ profiles:
   gpy-tutorials-latest:
     description: >
       Same GPy main canary as gpy-tutorials until a newer tip / PyPI release.
-      Same pods override until the F1 loader is on PyPI.
+      Same pods floor (>=0.1.20).
     packages:
       - GPy
       - pods
