@@ -1,10 +1,10 @@
 ---
 id: "2026-12-15_svi-svgp-set-by-path-0.1.0"
 title: "Update GPc/svi.ipynb for GPyc 0.1.0 SVGP→CSvgp API"
-status: "Ready"
+status: "Completed"
 priority: "High"
 created: "2026-12-15"
-last_updated: "2026-12-15"
+last_updated: "2026-12-23"
 category: "bugs"
 related_cips: ["0009", "000C"]
 owner: "Neil Lawrence"
@@ -34,12 +34,12 @@ exists (or the notebook is rewritten for the 0.1.0 API).
 
 ## Acceptance Criteria
 
-- [ ] Notebook runs on `GPyc==0.1.0` (or the current CI pin) without skip
-- [ ] White-noise / inducing setup uses the supported 0.1.0 façade (string
+- [x] Notebook runs on `GPyc==0.1.0` (or the current CI pin) without skip
+- [x] White-noise / inducing setup uses the supported 0.1.0 façade (string
       kernel + documented knobs, or a restored `set_by_path` if GPc re-adds it)
-- [ ] Markdown notes the SVGP rename / collapsed vs uncollapsed distinction
+- [x] Markdown notes the SVGP rename / collapsed vs uncollapsed distinction
       (`SparseGPRegression` for DTCVAR)
-- [ ] `SKIP_UNTIL_FEATURE` entry for `svi.ipynb` removed
+- [x] `SKIP_UNTIL_FEATURE` entry for `svi.ipynb` removed
 
 ## Implementation Notes
 
@@ -58,3 +58,11 @@ exists (or the notebook is rewritten for the 0.1.0 API).
 
 Observed on notebook PR #65 under `GPyc==0.1.0`; skip wired in
 `scripts/run_gpc_tutorials.py`.
+
+### 2026-12-23
+
+Rewrote `GPc/svi.ipynb` for the CSvgp-backed `SVGP`: string kernel `"rbf"`,
+Gaussian noise as the learned precision `beta` (initial 100) instead of a White
+term, `optimize(iters=200, batch_size=10)`. Markdown now explains the
+uncollapsed `CSvgp` model and points to `SparseGPRegression` for DTCVAR.
+Removed the `SKIP_UNTIL_FEATURE` entry. Executes cleanly on `GPyc==0.1.1`.
