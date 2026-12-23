@@ -16,3 +16,40 @@ We have split the notebooks into groups.
 [Lab Classes](http://nbviewer.ipython.org/github/SheffieldML/notebook/blob/master/lab_classes/index.ipynb) Gives a summary of notebooks that have been used in lab classes for teaching using our software. They include notebooks for undergraduate, postgraduate and summer school courses on Gaussian processes and machine learning.
 
 See also the [notebooks associated with our open data science software repository](http://nbviewer.ipython.org/github/sods/ods/blob/master/notebooks/pods/index.ipynb).
+
+Contributing a notebook
+-----------------------
+
+These are the conventions every notebook in the repository follows. Some are checked by CI; the rest are conventions that reviewers check. Each item says which.
+
+**Open in Colab badge** (convention). The first markdown cell carries a badge pointing at the notebook on `main`:
+
+```markdown
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SheffieldML/notebook/blob/main/<dir>/<name>.ipynb)
+```
+
+**Install if missing** (convention). The first code cell imports the library and installs it only when the import fails, so the notebook runs in an empty Colab runtime without touching the network when the library is already present. For GPy:
+
+```python
+try:
+    import GPy
+except ImportError:
+    import subprocess
+    import sys
+    subprocess.check_call(
+        [sys.executable, "-m", "pip", "install", "-q", "gpy[plotting]>=1.15.0"]
+    )
+    import GPy
+```
+
+Use `subprocess` with `sys.executable` rather than `%pip`, so the cell behaves the same under Colab, Jupyter and the CI runner. The GPc notebooks use the same pattern with a `gpc` version floor. Guard extras such as `pods` the same way, but only in notebooks that import them. Do not auto-install `climin`; notebooks that need it say so.
+
+**Plotting** (convention). Import `matplotlib.pyplot as plt`. Do not use `%pylab`, `from pylab import *` or `import pylab`, and do not add `%matplotlib inline` in their place.
+
+**Outputs stripped** (pre-commit hook, local only). Notebooks under `GPy/` and `GPc/` are committed without outputs. Run `pre-commit install` once and the `nbstripout` hook strips them on commit. CI does not check this, so commits made without the hook can still carry outputs.
+
+**Executes in CI** (enforced). Every notebook under `GPy/` and `GPc/` is executed on push by the [GPy tutorials](https://github.com/SheffieldML/notebook/actions/workflows/gpy-tutorials.yml) and [GPc tutorials](https://github.com/SheffieldML/notebook/actions/workflows/gpc-tutorials.yml) workflows, through `scripts/run_gpy_tutorials.py` and `scripts/run_gpc_tutorials.py`. A notebook that cannot run in CI goes on the explicit skip list in that script, with the reason, rather than failing silently. Notebooks in `compbio/`, `background/` and `lab_classes/` are not executed by CI.
+
+**Listed in its index** (convention). Add the notebook, with its badge, to the `index.ipynb` of its directory. A GPc port of a GPy tutorial is also paired in [`GPc/COMPARISON.md`](./GPc/COMPARISON.md), and can be reviewed side by side with `scripts/compare_gpc_gpy_notebooks.py`.
+
+The design history behind these conventions is in [`cip/`](./cip/) (CIP-0005, 0006 and 000A for the conventions; CIP-000E for where documentation lives).

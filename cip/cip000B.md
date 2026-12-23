@@ -2,9 +2,9 @@
 author: "Neil Lawrence"
 created: "2026-12-06"
 id: "000B"
-last_updated: "2026-12-07"
+last_updated: "2026-12-23"
 status: "Closed"
-compressed: false
+compressed: true
 related_requirements: []
 related_cips:
 - "000A"
@@ -171,3 +171,7 @@ pyplot), CIP-0006 (install-if-missing).
   https://doi.org/10.7717/peerj-cs.50
 - `compbio/periodic/figure1.ipynb`, `figure2.ipynb`, `figure3.ipynb`
 - Existing GPy kernels: `GPy.kern.PeriodicMatern32`, `PeriodicMatern52`
+
+## Compression
+
+Compressed 2026-12-23 under CIP-000E. The conventions now live in compbio/index.ipynb, PeerJ periodic kernels block.
