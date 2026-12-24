@@ -28,21 +28,17 @@ These are the conventions every notebook in the repository follows. Some are che
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SheffieldML/notebook/blob/main/<dir>/<name>.ipynb)
 ```
 
-**Install if missing** (convention). The first code cell imports the library and installs it only when the import fails, so the notebook runs in an empty Colab runtime without touching the network when the library is already present. For GPy:
+**Install if missing** (convention). Notebooks install their dependencies with the cells that lamd's `\installcode{library}` macro generates for talks, so a notebook runs in an empty Colab runtime and is a no-op where the library is already present. Before the first import, add a cell `import importlib.util`, then a cell holding the `install_command` helper copied verbatim from [`lamd/macros/talk-macros-code.gpp`](https://github.com/lawrennd/lamd/blob/main/lamd/macros/talk-macros-code.gpp), then a pair of cells per package:
 
 ```python
-try:
-    import GPy
-except ImportError:
-    import subprocess
-    import sys
-    subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "-q", "gpy[plotting]>=1.15.0"]
-    )
-    import GPy
+cmd = install_command('GPyc')
 ```
 
-Use `subprocess` with `sys.executable` rather than `%pip`, so the cell behaves the same under Colab, Jupyter and the CI runner. The GPc notebooks use the same pattern with a `gpc` version floor. Guard extras such as `pods` the same way, but only in notebooks that import them. Do not auto-install `climin`; notebooks that need it say so.
+```python
+%system {cmd}
+```
+
+`install_command` takes the catalog or distribution name (`GPyc`, `GPy`, `PyDeepGP`, `pods`, `scikit-learn`), looks up its pip requirement, top-level import module and version floor in lamd's [shared package catalog](https://github.com/lawrennd/lamd/blob/main/lamd/installs/packages.yml) (and `importlib.metadata`), and installs with `uv` when it is available and `pip` otherwise. Change defaults and floors in the catalog, not in notebooks. Pass a requirement as the second argument only when a notebook needs something the catalog does not give, for example `install_command('GPy', 'GPy[plotting] @ git+https://github.com/SheffieldML/GPy.git@main')` for features that are not yet on PyPI. A package that is already installed is left alone unless it is below a `>=` floor, so a notebook that needs an unreleased feature should check for it after importing and say what to install. Add a pair for every extra the notebook imports (`pods`, `matplotlib`, `scipy`, …), but not for `numpy`. Do not auto-install `climin`; notebooks that need it say so.
 
 **Plotting** (convention). Import `matplotlib.pyplot as plt`. Do not use `%pylab`, `from pylab import *` or `import pylab`, and do not add `%matplotlib inline` in their place.
 
